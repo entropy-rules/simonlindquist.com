@@ -1,0 +1,125 @@
+/* Colors and the shared leaf shape: change them here. */
+:root {
+  --background: #17352a;
+  --text: #f1f5e2;
+  --button: #dbe8a4;
+  --button-hover: #ebf4c4;
+  --button-text: #14291f;
+  --leaf: 1.875rem 0.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 2rem 1.5rem;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+main {
+  width: 100%;
+  max-width: 27rem;
+}
+
+header {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+.photo {
+  flex: none;
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  border-radius: 3.5rem 0.25rem;
+}
+
+h1 {
+  width: min-content;
+  margin: 0;
+  font-size: clamp(1.875rem, 10vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 3.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--leaf);
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.links a:active {
+  background: var(--button-hover);
+  transform: scale(0.98);
+}
+
+.links a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .links a:hover {
+    background: var(--button-hover);
+  }
+}
+
+/* Larger screens */
+@media (min-width: 40rem) {
+  header {
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .photo {
+    width: 9rem;
+    height: 9rem;
+    border-radius: 4.5rem 0.25rem;
+  }
+
+  h1 {
+    font-size: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a {
+    transition: none;
+  }
+
+  .links a:active {
+    transform: none;
+  }
+}
