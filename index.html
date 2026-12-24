@@ -4,34 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simon Lindquist</title>
-  <meta name="description" content="Find Simon Lindquist online.">
-  <meta name="theme-color" content="#17352a">
-  <meta property="og:type" content="profile">
+  <meta name="description" content="The website of Simon Lindquist.">
+  <link rel="canonical" href="https://simonlindquist.com/">
   <meta property="og:title" content="Simon Lindquist">
   <meta property="og:url" content="https://simonlindquist.com/">
-  <link rel="canonical" href="https://simonlindquist.com/">
-  <link rel="icon" href="photo.svg">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0c2620">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Poiret+One&display=swap">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
-    <header>
-      <img class="photo" src="photo.svg" alt="Simon Lindquist" width="112" height="112">
-      <h1>Simon Lindquist</h1>
-    </header>
-
-    <nav aria-label="Social links">
-      <!--
-        YOUR LINKS: one line per button, shown in this order.
-        Add one: copy a line, then change the address and the label.
-        Remove one: delete its line.
-        For email, use an address like mailto:you@example.com
-      -->
-      <ul class="links">
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/mark.svg" alt="Simon Lindquist, home" width="44" height="44"></a>
+    <nav class="site-nav" aria-label="Main">
+      <!-- MENU: when you add a section, add its line here on every page. -->
+      <ul>
+        <li><a href="/ceramics/">Ceramics</a></li>
         <li><a href="https://www.linkedin.com/in/simonlindquist/">LinkedIn</a></li>
-        <li><a href="ceramics/">Ceramics</a></li>
       </ul>
     </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <img src="/art/fan.svg" alt="" width="1000" height="500">
+      <h1><span>Simon</span> <span>Lindquist</span></h1>
+    </div>
+
+    <!--
+      YOUR LINKS: one <li> per panel, shown in this order.
+      Copy a line to add one, then change the address, title and description.
+    -->
+    <ul class="panels">
+      <li><a href="/ceramics/"><h2>Ceramics</h2><p>Tools for making pots</p></a></li>
+      <li><a href="https://www.linkedin.com/in/simonlindquist/"><h2>LinkedIn</h2><p>My professional profile</p></a></li>
+    </ul>
   </main>
+
+  <footer class="site-footer">&copy; 2026 Simon Lindquist</footer>
 </body>
 </html>
