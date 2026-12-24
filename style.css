@@ -143,6 +143,86 @@ h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 
   .feature div { padding: 3rem; }
 }
 
+/* Desktop: its own layout, sized to fill the window */
+@media (min-width: 64rem) {
+  /* Everything grows gently on larger monitors */
+  html { font-size: clamp(100%, 0.45rem + 0.65vw, 175%); }
+
+  .site-header { padding-block: 1rem; }
+  .site-nav ul { gap: 0 2.75rem; }
+  .site-nav a, .brand { font-size: 1.25rem; }
+
+  /* Home: name across the top, links on the left, fan on the right */
+  .home {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+    padding: 0 var(--edge);
+    background: var(--green);
+  }
+  .hero { display: contents; }
+  .hero h1 { grid-column: 1 / -1; padding: 2.5rem 0 2rem; font-size: 14.2vw; line-height: 1; white-space: nowrap; margin-left: -0.04em; }
+  .hero h1 span { display: inline; }
+  .hero img {
+    grid-area: 2 / 2;
+    position: static;
+    place-self: end;
+    width: min(100%, max(30rem, (100svh - 14.2vw - 14.5rem) * 2));
+    height: auto;
+    transform: none;
+  }
+
+  .home .panels { grid-area: 2 / 1; align-self: end; display: block; padding: 0 0 3rem; }
+  .home .panels li { border-top: 1px solid var(--brass); }
+  .home .panels li:last-child { border-bottom: 1px solid var(--brass); }
+  .home .panels a {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    min-height: 0;
+    padding: 1.35rem 0;
+    border: 0;
+    background: none;
+    clip-path: none;
+    transition: background-color 0.2s, color 0.2s, padding 0.2s;
+  }
+  .home .panels h2 { font-size: 3rem; }
+  .home .panels p { margin: 0; }
+  .home .panels a:hover, .home .panels a:focus-visible { padding-inline: 1.25rem; background: var(--cream); color: var(--night); }
+  .home .panels a:focus-visible p { color: var(--night); }
+
+  /* Four links or more: tighter rows, so the list still fits beside the fan */
+  .home .panels:has(li:nth-child(4)) a { padding-block: 0.6rem; }
+  .home .panels:has(li:nth-child(4)) h2 { font-size: 2.25rem; }
+
+  /* Inner pages: full width, in line with the header */
+  .page { max-width: none; padding-block: 3rem 4rem; }
+  .page > h1 { margin: 0 0 2.5rem -0.04em; font-size: 9vw; }
+
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .feature { grid-template-columns: none; height: 100%; }
+  .feature div { padding: 2.5rem; }
+  .feature p { font-size: 1.25rem; }
+  /* A page with one item shows it large */
+  .features li:only-child { grid-column: 1 / -1; }
+  .features li:only-child .feature { grid-template-columns: min(60%, 95svh) minmax(0, 1fr); }
+  .features li:only-child .feature div { padding: 3.5rem; }
+  .features li:only-child .feature h2 { font-size: 4.5rem; }
+
+  /* Private pages: title on the left, password on the right */
+  .page:has(.unlock) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: clamp(2rem, 5vw, 6rem); }
+  .page:has(.unlock) > h1 { margin-bottom: 0; }
+  .unlock { max-width: none; font-size: 1.25rem; }
+  .unlock input, .unlock button { min-height: 4rem; }
+}
+
+/* Small laptops: descriptions sit under each link */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .home .panels a { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   * { transition: none !important; }
