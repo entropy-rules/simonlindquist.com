@@ -4,32 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ceramics | Simon Lindquist</title>
-  <meta name="description" content="Ceramics links from Simon Lindquist.">
-  <meta name="theme-color" content="#17352a">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Ceramics tools from Simon Lindquist.">
+  <link rel="canonical" href="https://simonlindquist.com/ceramics/">
   <meta property="og:title" content="Ceramics | Simon Lindquist">
   <meta property="og:url" content="https://simonlindquist.com/ceramics/">
-  <link rel="canonical" href="https://simonlindquist.com/ceramics/">
-  <link rel="icon" href="../photo.svg">
-  <link rel="stylesheet" href="../style.css">
+  <meta name="theme-color" content="#0c2620">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Poiret+One&display=swap">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
-    <header class="subpage">
-      <a class="back" href="../">&larr; Simon Lindquist</a>
-      <h1>Ceramics</h1>
-    </header>
-
-    <nav aria-label="Ceramics links">
-      <!--
-        CERAMICS LINKS: one line per button, shown in this order.
-        Add one: copy a line, then change the address and the label.
-        The <span class="note"> part is optional small text on the right.
-      -->
-      <ul class="links">
-        <li><a href="vessel-generator/">Vessel Generator <span class="note">Password needed</span></a></li>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="44" height="44">Simon Lindquist</a>
+    <nav class="site-nav" aria-label="Main">
+      <!-- MENU: when you add a section, add its line here on every page. -->
+      <ul>
+        <li><a href="/ceramics/" aria-current="page">Ceramics</a></li>
+        <li><a href="https://www.linkedin.com/in/simonlindquist/">LinkedIn</a></li>
       </ul>
     </nav>
+  </header>
+
+  <main class="page">
+    <h1>Ceramics</h1>
+
+    <!-- CERAMICS: one <li> per item. Copy a whole <li> to add another. -->
+    <ul class="features">
+      <li>
+        <a class="feature" href="/ceramics/vessel-generator/">
+          <img src="/art/vessel-template.svg" alt="" width="600" height="360">
+          <div>
+            <h2>Vessel Generator</h2>
+            <p>Enter the size of the pot you want and get a full-size slab template to print, scaled up for shrinkage.</p>
+          </div>
+        </a>
+      </li>
+    </ul>
   </main>
+
+  <footer class="site-footer">&copy; 2026 Simon Lindquist</footer>
 </body>
 </html>
